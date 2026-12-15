@@ -25,8 +25,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "assets")
 W = 960  # shared panel width
 
-LEVEL = {1: "#3aa0c8", 2: "#1fd1b8", 3: "#8f7bff", 4: "#ff5ca8"}
-FONT = "'Avenir Next','Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
+# GitHub Native Dark emerald scale
+LEVEL = {1: "#0e4429", 2: "#006d32", 3: "#26a641", 4: "#39d353"}
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
 
 # ----------------------------------------------------------------- helpers
@@ -102,7 +103,7 @@ def fetch_profile(user):
                 break
             page += 1
         return {"repos": u["public_repos"], "followers": u["followers"], "stars": stars}
-    except Exception as e:  # rate limit, offline, etc.
+    except Exception as e:
         print("profile stats skipped:", e, file=sys.stderr)
         return None
 
@@ -175,7 +176,7 @@ def fish_route(empty):
             route += [(c, False) for c in reversed(chain)]
             eaten.add(target)
             cur = target
-        else:  # cut off by busy days: the fish hops to the nearest pond
+        else:
             tgt = min((c for c in empty if c not in eaten),
                       key=lambda c: (c[0] - cur[0]) ** 2 + (c[1] - cur[1]) ** 2)
             route.append((tgt, True))
@@ -188,25 +189,16 @@ def fish_route(empty):
 def panel_defs(prefix):
     return f"""
   <linearGradient id="{prefix}bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#070b1c"/><stop offset=".55" stop-color="#15103b"/><stop offset="1" stop-color="#08243a"/>
+    <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/>
   </linearGradient>
-  <radialGradient id="{prefix}g1" cx=".86" cy=".12" r=".6">
-    <stop offset="0" stop-color="#1fd1b8" stop-opacity=".30"/><stop offset="1" stop-color="#1fd1b8" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="{prefix}g2" cx=".08" cy=".95" r=".55">
-    <stop offset="0" stop-color="#ff5ca8" stop-opacity=".24"/><stop offset="1" stop-color="#ff5ca8" stop-opacity="0"/>
-  </radialGradient>
   <linearGradient id="{prefix}ln" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1fd1b8" stop-opacity=".6"/><stop offset=".5" stop-color="#8f7bff" stop-opacity=".35"/>
-    <stop offset="1" stop-color="#ff5ca8" stop-opacity=".55"/>
+    <stop offset="0" stop-color="#30363d"/><stop offset="1" stop-color="#21262d"/>
   </linearGradient>"""
 
 
 def panel_frame(prefix, h):
     return f"""
-  <rect width="{W}" height="{h}" rx="20" fill="url(#{prefix}bg)"/>
-  <rect width="{W}" height="{h}" rx="20" fill="url(#{prefix}g1)"/>
-  <rect width="{W}" height="{h}" rx="20" fill="url(#{prefix}g2)"/>"""
+  <rect width="{W}" height="{h}" rx="12" fill="url(#{prefix}bg)"/>"""
 
 
 def build_city(days, st, updated):
@@ -266,48 +258,40 @@ def build_city(days, st, updated):
     A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
       f'aria-labelledby="t d" font-family="{FONT}">')
     A(f'<title id="t">{esc(USER)} contribution city</title>')
-    A(f'<desc id="d">A 3D city where each tower is a day of contributions. {st["total"]} contributions in the last year. '
-      f'A fish swims over the {st["empty"]} empty days and eats them.</desc>')
+    A(f'<desc id="d">A 3D contribution graph for {esc(USER)}. {st["total"]} contributions in the last year. '
+      f'A fish swims over the {st["empty"]} inactive days.</desc>')
     A("<defs>")
     A(panel_defs("c"))
-    A(f'<clipPath id="cc"><rect width="{W}" height="{H}" rx="20"/></clipPath>')
-    A('<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1c44"/>'
-      '<stop offset="1" stop-color="#0a3552"/></linearGradient>')
-    A('<linearGradient id="fishb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b6b"/>'
-      '<stop offset="1" stop-color="#ffc15e"/></linearGradient>')
-    A('<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/>'
+    A(f'<clipPath id="cc"><rect width="{W}" height="{H}" rx="12"/></clipPath>')
+    A('<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/>'
+      '<stop offset="1" stop-color="#0d1117"/></linearGradient>')
+    A('<linearGradient id="fishb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f78166"/>'
+      '<stop offset="1" stop-color="#ffa657"/></linearGradient>')
+    A('<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4" result="b"/>'
       '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
     for lv, col in LEVEL.items():
-        A(f'<linearGradient id="f{lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shade(col, .74)}"/>'
-          f'<stop offset="1" stop-color="{shade(col, .36)}"/></linearGradient>')
+        A(f'<linearGradient id="f{lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shade(col, .78)}"/>'
+          f'<stop offset="1" stop-color="{shade(col, .42)}"/></linearGradient>')
         A(f'<linearGradient id="l{lv}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shade(col, .95)}"/>'
-          f'<stop offset="1" stop-color="{shade(col, .5)}"/></linearGradient>')
+          f'<stop offset="1" stop-color="{shade(col, .55)}"/></linearGradient>')
     A("</defs>")
     A('<g clip-path="url(#cc)">')
     A(panel_frame("c", H))
 
-    # stars
-    for _ in range(70):
-        x, y, r = rnd.uniform(10, W - 10), rnd.uniform(8, 170), rnd.choice([.7, .9, 1.2])
-        a, b = rnd.uniform(.25, .6), rnd.uniform(2.5, 6)
-        A(f'<circle cx="{n(x)}" cy="{n(y)}" r="{r}" fill="#cfe3ff" opacity="{n(a)}">'
-          f'<animate attributeName="opacity" values="{n(a)};1;{n(a)}" dur="{n(b)}s" begin="-{n(rnd.uniform(0, b))}s" '
-          f'repeatCount="indefinite"/></circle>')
-
     # title
     tot = st["total"]
-    A(f'<text x="34" y="54" font-size="27" font-weight="700" fill="#f4f7ff">'
-      f'{tot:,} contribution{"s" if tot != 1 else ""} built this city</text>')
-    A(f'<text x="34" y="80" font-size="14.5" fill="#9fb3d9">Taller towers are busier days. '
-      f'The fish only eats the {st["empty"]} empty ones.</text>')
+    A(f'<text x="34" y="52" font-size="24" font-weight="600" fill="#e6edf3">'
+      f'{tot:,} contribution{"s" if tot != 1 else ""} in the last year</text>')
+    A(f'<text x="34" y="76" font-size="13.5" fill="#8b949e">Tower height scales with daily commits. '
+      f'The fish clears {st["empty"]} inactive days.</text>')
 
     # plate
     a, b = P(-.5, -.5), P(N - .5, -.5)
     c, d = P(N - .5, 6.5), P(-.5, 6.5)
     dn = lambda p: (p[0], p[1] + THK)
-    A(f'<polygon points="{pts([d, c, dn(c), dn(d)])}" fill="#081029"/>')
-    A(f'<polygon points="{pts([a, d, dn(d), dn(a)])}" fill="#0b1536"/>')
-    A(f'<polygon points="{pts([a, b, c, d])}" fill="url(#plate)" stroke="#2fd4c4" stroke-opacity=".35" stroke-width="1"/>')
+    A(f'<polygon points="{pts([d, c, dn(c), dn(d)])}" fill="#090c10"/>')
+    A(f'<polygon points="{pts([a, d, dn(d), dn(a)])}" fill="#0d1117"/>')
+    A(f'<polygon points="{pts([a, b, c, d])}" fill="url(#plate)" stroke="#30363d" stroke-width="1"/>')
 
     # cells, farthest first
     order = sorted(cell, key=lambda k: (k[1] - k[0], k[0]))
@@ -316,14 +300,14 @@ def build_city(days, st, updated):
         ctr = P(*k)
         base = quad(ctr, TILE)
         if dday["count"] == 0:
-            A(f'<polygon points="{pts(base)}" fill="#1a5a8a" fill-opacity=".42" stroke="#52b4ea" stroke-opacity=".32" stroke-width=".7"/>')
+            A(f'<polygon points="{pts(base)}" fill="#161b22" stroke="#30363d" stroke-opacity=".55" stroke-width=".7"/>')
             t = tmap.get(k, 0.0) / total_len
             t = min(0.985 - 0.012, max(0.004, t))
             A(f'<g transform="translate({n(ctr[0])} {n(ctr[1])})"><animate attributeName="opacity" '
               f'values="1;1;0;0" keyTimes="0;{t:.4f};{t + 0.012:.4f};1" dur="{n(dur)}s" repeatCount="indefinite"/>'
-              f'<circle r="4.6" fill="#6ee7ff" opacity=".2"/><circle r="1.9" fill="#bff8ff"/></g>')
+              f'<circle r="3.4" fill="#58a6ff" opacity=".18"/><circle r="1.5" fill="#58a6ff" opacity=".75"/></g>')
             continue
-        A(f'<polygon points="{pts(base)}" fill="#0b1431" stroke="#22377a" stroke-opacity=".6" stroke-width=".7"/>')
+        A(f'<polygon points="{pts(base)}" fill="#0d1117" stroke="#21262d" stroke-opacity=".8" stroke-width=".7"/>')
         lv = max(1, min(4, dday["level"]))
         h = 5 + (MAXH - 5) * (dday["count"] / maxc) ** 0.65
         Ab, Bb, Cb, Db = quad(ctr, SC)
@@ -331,54 +315,54 @@ def build_city(days, st, updated):
         col = LEVEL[lv]
         A(f'<polygon points="{pts([Ab, Db, Dt, At])}" fill="url(#l{lv})"/>')
         A(f'<polygon points="{pts([Db, Cb, Ct, Dt])}" fill="url(#f{lv})"/>')
-        A(f'<polygon points="{pts([At, Bt, Ct, Dt])}" fill="{shade(col, 1.12)}" stroke="#ffffff" stroke-opacity=".22" stroke-width=".6"/>')
-        if h >= 14:  # lit windows on the front face
+        A(f'<polygon points="{pts([At, Bt, Ct, Dt])}" fill="{shade(col, 1.1)}" stroke="#ffffff" stroke-opacity=".14" stroke-width=".6"/>')
+        if h >= 14:  # subtle lit windows on taller towers
             r = 0
             while 4 + r * 6 + 2.4 <= h - 3:
                 v0 = 4 + r * 6
                 for t0, t1 in ((.16, .38), (.62, .84)):
-                    if rnd.random() < .55:
+                    if rnd.random() < .5:
                         q = []
                         for tt, vv in ((t0, v0), (t1, v0), (t1, v0 + 2.4), (t0, v0 + 2.4)):
                             q.append((Db[0] + tt * (Cb[0] - Db[0]), Db[1] + tt * (Cb[1] - Db[1]) - vv))
                         if rnd.random() < .12:
                             bd = rnd.uniform(3, 7)
-                            A(f'<polygon points="{pts(q)}" fill="#ffe9a6" opacity=".85"><animate attributeName="opacity" '
-                              f'values=".85;.12;.85" dur="{n(bd)}s" begin="-{n(rnd.uniform(0, bd))}s" repeatCount="indefinite"/></polygon>')
+                            A(f'<polygon points="{pts(q)}" fill="#d2f8d8" opacity=".65"><animate attributeName="opacity" '
+                              f'values=".65;.12;.65" dur="{n(bd)}s" begin="-{n(rnd.uniform(0, bd))}s" repeatCount="indefinite"/></polygon>')
                         else:
-                            A(f'<polygon points="{pts(q)}" fill="#ffe9a6" opacity=".8"/>')
+                            A(f'<polygon points="{pts(q)}" fill="#d2f8d8" opacity=".55"/>')
                 r += 1
 
     # the fish
     if route:
         A(f'<g><animateMotion dur="{n(dur)}s" repeatCount="indefinite" rotate="auto" path="{pathd}"/>'
-          f'<g filter="url(#glow)" transform="scale(.95)">'
-          '<path d="M-7 0 L-15 -5.5 Q-11.5 0 -15 5.5 Z" fill="#ff7a6b">'
+          f'<g filter="url(#glow)" transform="scale(.92)">'
+          '<path d="M-7 0 L-15 -5.5 Q-11.5 0 -15 5.5 Z" fill="#f78166">'
           '<animateTransform attributeName="transform" type="rotate" values="-14 -7 0;14 -7 0;-14 -7 0" dur=".55s" repeatCount="indefinite"/></path>'
-          '<path d="M0 -3.4 L-3.5 -8.5 L-6 -3.2 Z M0 3.4 L-3.5 8.5 L-6 3.2 Z" fill="#ff9a5e"/>'
+          '<path d="M0 -3.4 L-3.5 -8.5 L-6 -3.2 Z M0 3.4 L-3.5 8.5 L-6 3.2 Z" fill="#ffa657"/>'
           '<ellipse rx="9.5" ry="4.4" fill="url(#fishb)"/>'
-          '<circle cx="5.2" cy="-2.1" r="1.25" fill="#0b1228"/><circle cx="5.2" cy="2.1" r="1.25" fill="#0b1228"/>'
+          '<circle cx="5.2" cy="-2.1" r="1.25" fill="#0d1117"/><circle cx="5.2" cy="2.1" r="1.25" fill="#0d1117"/>'
           '<circle cx="5.55" cy="-2.4" r=".4" fill="#fff"/><circle cx="5.55" cy="1.8" r=".4" fill="#fff"/>'
           '</g></g>')
-        for k, (lag, r) in enumerate(((.35, 2.6), (.7, 1.9), (1.05, 1.3))):
-            A(f'<circle r="{r}" fill="#9be9ff" opacity="0"><set attributeName="opacity" to="{n(.5 - .13 * k)}" begin="{lag}s"/>'
+        for k, (lag, r) in enumerate(((.35, 2.2), (.7, 1.6), (1.05, 1.1))):
+            A(f'<circle r="{r}" fill="#58a6ff" opacity="0"><set attributeName="opacity" to="{n(.4 - .1 * k)}" begin="{lag}s"/>'
               f'<animateMotion begin="{lag}s" dur="{n(dur)}s" repeatCount="indefinite" path="{pathd}"/></circle>')
     else:
-        A('<text x="480" y="150" text-anchor="middle" font-size="14" fill="#ffc15e">'
-          'No empty days this year. The fish is on a very full stomach.</text>')
+        A('<text x="480" y="150" text-anchor="middle" font-size="14" fill="#8b949e">'
+          'Zero inactive days in the last 12 months.</text>')
 
     # footer
-    A(f'<text x="34" y="{H - 22}" font-size="12.5" fill="#7f93bd">Updated {updated} (UTC). Rebuilt every day by GitHub Actions.</text>')
+    A(f'<text x="34" y="{H - 22}" font-size="12" fill="#8b949e">Updated {updated} (UTC) via GitHub Actions</text>')
     x = W - 34
-    A(f'<text x="{x}" y="{H - 22}" font-size="12.5" fill="#7f93bd" text-anchor="end">More</text>')
+    A(f'<text x="{x}" y="{H - 22}" font-size="12" fill="#8b949e" text-anchor="end">More</text>')
     x -= 40
     for lv in (4, 3, 2, 1):
-        A(f'<rect x="{x - 12}" y="{H - 33}" width="12" height="12" rx="3" fill="{LEVEL[lv]}"/>')
+        A(f'<rect x="{x - 12}" y="{H - 33}" width="12" height="12" rx="2.5" fill="{LEVEL[lv]}"/>')
         x -= 17
-    A(f'<rect x="{x - 12}" y="{H - 33}" width="12" height="12" rx="3" fill="#1a5a8a" fill-opacity=".6" stroke="#52b4ea" stroke-opacity=".5"/>')
-    A(f'<text x="{x - 18}" y="{H - 22}" font-size="12.5" fill="#7f93bd" text-anchor="end">Less</text>')
+    A(f'<rect x="{x - 12}" y="{H - 33}" width="12" height="12" rx="2.5" fill="#161b22" stroke="#30363d"/>')
+    A(f'<text x="{x - 18}" y="{H - 22}" font-size="12" fill="#8b949e" text-anchor="end">Less</text>')
 
-    A(f'<rect x=".6" y=".6" width="{W - 1.2}" height="{H - 1.2}" rx="19.4" fill="none" stroke="url(#cln)" stroke-width="1.2"/>')
+    A(f'<rect x=".6" y=".6" width="{W - 1.2}" height="{H - 1.2}" rx="11.4" fill="none" stroke="url(#cln)" stroke-width="1.2"/>')
     A("</g></svg>")
     return "\n".join(out)
 
@@ -393,11 +377,11 @@ def build_stats(days, st, prof, updated):
     A(f'<title id="t">{esc(USER)} contribution stats</title>')
     A("<defs>")
     A(panel_defs("s"))
-    A('<linearGradient id="num" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7df9e6"/>'
-      '<stop offset=".6" stop-color="#b3a6ff"/><stop offset="1" stop-color="#ff8cc4"/></linearGradient>')
-    A('<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1fd1b8"/>'
-      '<stop offset=".55" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient>')
-    A(f'<clipPath id="sc"><rect width="{W}" height="{H}" rx="20"/></clipPath>')
+    A('<linearGradient id="num" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0f6fc"/>'
+      '<stop offset="1" stop-color="#c9d1d9"/></linearGradient>')
+    A('<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#006d32"/>'
+      '<stop offset="1" stop-color="#39d353"/></linearGradient>')
+    A(f'<clipPath id="sc"><rect width="{W}" height="{H}" rx="12"/></clipPath>')
     A("</defs>")
     A('<g clip-path="url(#sc)">')
     A(panel_frame("s", H))
@@ -407,35 +391,32 @@ def build_stats(days, st, prof, updated):
     th = 112
 
     def card(x, y, w, h):
-        A(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="14" fill="#ffffff" fill-opacity=".045" '
-          f'stroke="#9bb8ff" stroke-opacity=".2"/>')
+        A(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="8" fill="#ffffff" fill-opacity=".025" '
+          f'stroke="#30363d"/>')
 
     lr = st["longest_range"]
-    if st["current"] > 0:
-        cur_sub = "still going"
-    else:
-        cur_sub = "a commit today starts one"
+    cur_sub = "active streak" if st["current"] > 0 else "no active streak"
     tiles = [
-        ("Contributions", f'{st["total"]:,}', "", "in the last 12 months"),
+        ("Contributions", f'{st["total"]:,}', "", "last 12 months"),
         ("Current streak", str(st["current"]), " days" if st["current"] != 1 else " day", cur_sub),
         ("Longest streak", str(st["longest"]), " days" if st["longest"] != 1 else " day",
-         ("%s to %s" % (short_date(lr[0]), short_date(lr[1]))) if lr else "none yet"),
-        ("Busiest day", str(st["best"]["count"]), "", short_date(st["best"]["date"]) if st["best"]["count"] else "none yet"),
+         ("%s – %s" % (short_date(lr[0]), short_date(lr[1]))) if lr else "none"),
+        ("Peak day", str(st["best"]["count"]), "", short_date(st["best"]["date"]) if st["best"]["count"] else "none"),
     ]
     for k, (label, val, unit, sub) in enumerate(tiles):
         x = pad + k * (tw + gap)
         card(x, pad, tw, th)
-        A(f'<text x="{n(x + 20)}" y="{pad + 31}" font-size="13.5" fill="#8fa3c7">{esc(label)}</text>')
-        unit_svg = f'<tspan font-size="16" font-weight="500" fill="#9fb3d9">{esc(unit)}</tspan>' if unit else ""
-        A(f'<text x="{n(x + 20)}" y="{pad + 74}" font-size="38" font-weight="700" fill="url(#num)">{esc(val)}{unit_svg}</text>')
-        A(f'<text x="{n(x + 20)}" y="{pad + 98}" font-size="12.5" fill="#7f93bd">{esc(sub)}</text>')
+        A(f'<text x="{n(x + 20)}" y="{pad + 30}" font-size="13" fill="#8b949e">{esc(label)}</text>')
+        unit_svg = f'<tspan font-size="15" font-weight="500" fill="#8b949e">{esc(unit)}</tspan>' if unit else ""
+        A(f'<text x="{n(x + 20)}" y="{pad + 73}" font-size="36" font-weight="600" fill="url(#num)">{esc(val)}{unit_svg}</text>')
+        A(f'<text x="{n(x + 20)}" y="{pad + 96}" font-size="12" fill="#8b949e">{esc(sub)}</text>')
 
     # weekly skyline
     y2 = pad + th + gap
     h2 = H - y2 - pad
     lw = 600
     card(pad, y2, lw, h2)
-    A(f'<text x="{pad + 20}" y="{y2 + 30}" font-size="13.5" fill="#8fa3c7">Weekly activity</text>')
+    A(f'<text x="{pad + 20}" y="{y2 + 30}" font-size="13" fill="#8b949e">Weekly activity</text>')
     weekly = st["weekly"]
     mx = max(1, max(weekly))
     bx0, bw_total = pad + 20, lw - 40
@@ -445,7 +426,7 @@ def build_stats(days, st, prof, updated):
     for k, v in enumerate(weekly):
         bh = 2 if v == 0 else 4 + (base_y - top_y - 4) * (v / mx) ** 0.8
         x = bx0 + k * step
-        fill = "#2a3a6e" if v == 0 else "url(#bar)"
+        fill = "#21262d" if v == 0 else "url(#bar)"
         extra = ""
         if k == len(weekly) - 1:
             extra = '<animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite"/>'
@@ -455,27 +436,27 @@ def build_stats(days, st, prof, updated):
         first = next((d for d in days if d["week"] == k and d["date"].day <= 7 and d["date"].day == 1), None)
         if first and bx0 + k * step - last_label_x > 38:
             last_label_x = bx0 + k * step
-            A(f'<text x="{n(last_label_x)}" y="{n(base_y + 20)}" font-size="11.5" fill="#7f93bd">{first["date"].strftime("%b")}</text>')
+            A(f'<text x="{n(last_label_x)}" y="{n(base_y + 20)}" font-size="11.5" fill="#8b949e">{first["date"].strftime("%b")}</text>')
 
     # numbers panel
     rx = pad + lw + gap
     rw = W - pad - rx
     card(rx, y2, rw, h2)
     rows = [("Active days", str(st["active"])),
-            ("Empty days (fish menu)", str(st["empty"])),
-            ("Average on active days", "%.1f" % st["avg"])]
+            ("Inactive days", str(st["empty"])),
+            ("Daily avg (active)", "%.1f" % st["avg"])]
     if prof:
         rows += [("Public repos", str(prof["repos"])), ("Followers", str(prof["followers"])), ("Stars earned", str(prof["stars"]))]
     area_top, area_h = y2 + 22, h2 - 36
     rs = min(34, area_h / len(rows))
     for k, (label, val) in enumerate(rows):
         yy = area_top + rs * k + rs * .62
-        A(f'<text x="{n(rx + 20)}" y="{n(yy)}" font-size="13.5" fill="#8fa3c7">{esc(label)}</text>')
-        A(f'<text x="{n(rx + rw - 20)}" y="{n(yy)}" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">{esc(val)}</text>')
+        A(f'<text x="{n(rx + 20)}" y="{n(yy)}" font-size="13" fill="#8b949e">{esc(label)}</text>')
+        A(f'<text x="{n(rx + rw - 20)}" y="{n(yy)}" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">{esc(val)}</text>')
         if k < len(rows) - 1:
-            A(f'<line x1="{n(rx + 20)}" x2="{n(rx + rw - 20)}" y1="{n(yy + rs * .36)}" y2="{n(yy + rs * .36)}" stroke="#9bb8ff" stroke-opacity=".12"/>')
+            A(f'<line x1="{n(rx + 20)}" x2="{n(rx + rw - 20)}" y1="{n(yy + rs * .36)}" y2="{n(yy + rs * .36)}" stroke="#30363d" stroke-opacity=".7"/>')
 
-    A(f'<rect x=".6" y=".6" width="{W - 1.2}" height="{H - 1.2}" rx="19.4" fill="none" stroke="url(#sln)" stroke-width="1.2"/>')
+    A(f'<rect x=".6" y=".6" width="{W - 1.2}" height="{H - 1.2}" rx="11.4" fill="none" stroke="url(#sln)" stroke-width="1.2"/>')
     A("</g></svg>")
     return "\n".join(out)
 
@@ -483,11 +464,11 @@ def build_stats(days, st, prof, updated):
 # ----------------------------------------------------------------- outputs
 README = """<div align="center">
 
-<img src="assets/city.svg?v={v}" width="100%" alt="3D city of {user}'s contributions with a fish eating the empty days">
+<img src="assets/city.svg?v={v}" width="100%" alt="3D contribution graph for {user}">
 
 <img src="assets/stats.svg?v={v}" width="100%" alt="Contribution stats for {user}">
 
-<sub>Rebuilt daily by a GitHub Action from my public contribution graph.</sub>
+<sub>Updated daily via GitHub Actions.</sub>
 
 </div>
 """
@@ -507,7 +488,7 @@ def write_preview():
   body.light {{ --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --bd:#d1d9e0; --card:#ffffff; }}
   body {{ margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }}
   .bar {{ display:flex; gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--bd); }}
-  .bar b {{ color:#f0883e; }} .bar span {{ color:var(--muted); }}
+  .bar b {{ color:#3fb950; }} .bar span {{ color:var(--muted); }}
   button {{ margin-left:auto; background:transparent; color:var(--fg); border:1px solid var(--bd); border-radius:6px; padding:5px 12px; cursor:pointer; }}
   main {{ max-width:900px; margin:28px auto; padding:0 16px; }}
   .readme {{ border:1px solid var(--bd); border-radius:8px; }}
@@ -521,7 +502,7 @@ def write_preview():
 <button onclick="document.body.classList.toggle('light')">Toggle light/dark page</button></div>
 <main><div class="readme"><h6>{esc(USER)} / README.md</h6><div class="body">
 <img src="{city}" alt="city"><img src="{stats}" alt="stats">
-<sub>Rebuilt daily by a GitHub Action from my public contribution graph.</sub>
+<sub>Updated daily via GitHub Actions.</sub>
 </div></div></main></body></html>"""
     with open(os.path.join(ROOT, "preview.html"), "w", encoding="utf-8") as f:
         f.write(page)
