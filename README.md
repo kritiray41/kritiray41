@@ -1,14 +1,16 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/light.svg">
-    <img alt="Kriti Ray GitHub Profile Header" src="assets/light.svg" width="100%">
-  </picture>
-</p>
+yaml
+name: Kriti Ray
+role: Computer Science Student
+focus:
+  - Machine Learning & Data Science
+  - Flutter & Firebase
+  - C++ Data Structures & Algorithms
+building:
+  - Weather Reporter (Python)
+  - Habit Tracker (Flutter)
+  - Open Source Contributions
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=kritiray41&label=Profile%20Views&color=0e75b6&style=flat" alt="Profile Views" />
-</p>
+[LinkedIn](https://linkedin.com/in/Kriti Ray) · [LeetCode](https://leetcode.com/u/kit_zz/) · [Kaggle](https://www.kaggle.com/kritiray) · [Email](mailto:kritiray618@gmail.com)
 
 ---
 
