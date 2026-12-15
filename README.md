@@ -5,8 +5,7 @@
 [LinkedIn](https://www.linkedin.com/in/kriti-ray-785ba52a9/) · [LeetCode](https://leetcode.com/u/kit_zz/) · [Kaggle](https://www.kaggle.com/kritiray) · [Email](mailto:kritiray618@gmail.com)
 
 ---
---- 
-
+ 
 ## About Me
 
 I'm a Computer Science student focused on building practical software across **machine learning**, **full-stack web development**, and **cross-platform mobile apps**. I enjoy taking ideas from rough prototypes to working tools—whether that means training regression models in Python, building Flutter apps backed by Firebase, or sharpening my problem-solving skills through C++ Data Structures & Algorithms.
