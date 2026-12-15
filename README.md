@@ -1,17 +1,10 @@
-yaml
-name: Kriti Ray
-role: Computer Science Student
-focus:
-  - Machine Learning & Data Science
-  - Flutter & Firebase
-  - C++ Data Structures & Algorithms
-building:
-  - Weather Reporter (Python)
-  - Habit Tracker (Flutter)
-  - Open Source Contributions
+# Kriti Ray
 
-[LinkedIn](https://linkedin.com/in/Kriti Ray) · [LeetCode](https://leetcode.com/u/kit_zz/) · [Kaggle](https://www.kaggle.com/kritiray) · [Email](mailto:kritiray618@gmail.com)
+**Computer Science Student** · Machine Learning · Full-Stack & Flutter · C++ DSA
 
+[LinkedIn](https://linkedin.com/in/Kriti-Ray) · [LeetCode](https://leetcode.com/u/kit_zz/) · [Kaggle](https://www.kaggle.com/kritiray) · [Email](mailto:kritiray618@gmail.com)
+
+---
 ---
 
 ## About Me
