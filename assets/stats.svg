@@ -1,69 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" width="960" height="352" role="img" aria-labelledby="t" font-family="'Avenir Next','Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" width="960" height="352" role="img" aria-labelledby="t" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
 <title id="t">kritiray41 contribution stats</title>
 <defs>
 
   <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#070b1c"/><stop offset=".55" stop-color="#15103b"/><stop offset="1" stop-color="#08243a"/>
+    <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/>
   </linearGradient>
-  <radialGradient id="sg1" cx=".86" cy=".12" r=".6">
-    <stop offset="0" stop-color="#1fd1b8" stop-opacity=".30"/><stop offset="1" stop-color="#1fd1b8" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="sg2" cx=".08" cy=".95" r=".55">
-    <stop offset="0" stop-color="#ff5ca8" stop-opacity=".24"/><stop offset="1" stop-color="#ff5ca8" stop-opacity="0"/>
-  </radialGradient>
   <linearGradient id="sln" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1fd1b8" stop-opacity=".6"/><stop offset=".5" stop-color="#8f7bff" stop-opacity=".35"/>
-    <stop offset="1" stop-color="#ff5ca8" stop-opacity=".55"/>
+    <stop offset="0" stop-color="#30363d"/><stop offset="1" stop-color="#21262d"/>
   </linearGradient>
-<linearGradient id="num" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7df9e6"/><stop offset=".6" stop-color="#b3a6ff"/><stop offset="1" stop-color="#ff8cc4"/></linearGradient>
-<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1fd1b8"/><stop offset=".55" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient>
-<clipPath id="sc"><rect width="960" height="352" rx="20"/></clipPath>
+<linearGradient id="num" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0f6fc"/><stop offset="1" stop-color="#c9d1d9"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#006d32"/><stop offset="1" stop-color="#39d353"/></linearGradient>
+<clipPath id="sc"><rect width="960" height="352" rx="12"/></clipPath>
 </defs>
 <g clip-path="url(#sc)">
 
-  <rect width="960" height="352" rx="20" fill="url(#sbg)"/>
-  <rect width="960" height="352" rx="20" fill="url(#sg1)"/>
-  <rect width="960" height="352" rx="20" fill="url(#sg2)"/>
-<rect x="28" y="28" width="214" height="112" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="48" y="59" font-size="13.5" fill="#8fa3c7">Contributions</text>
-<text x="48" y="102" font-size="38" font-weight="700" fill="url(#num)">379</text>
-<text x="48" y="126" font-size="12.5" fill="#7f93bd">in the last 12 months</text>
-<rect x="258" y="28" width="214" height="112" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="278" y="59" font-size="13.5" fill="#8fa3c7">Current streak</text>
-<text x="278" y="102" font-size="38" font-weight="700" fill="url(#num)">8<tspan font-size="16" font-weight="500" fill="#9fb3d9"> days</tspan></text>
-<text x="278" y="126" font-size="12.5" fill="#7f93bd">still going</text>
-<rect x="488" y="28" width="214" height="112" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="508" y="59" font-size="13.5" fill="#8fa3c7">Longest streak</text>
-<text x="508" y="102" font-size="38" font-weight="700" fill="url(#num)">16<tspan font-size="16" font-weight="500" fill="#9fb3d9"> days</tspan></text>
-<text x="508" y="126" font-size="12.5" fill="#7f93bd">Jun 16 to Jul 1</text>
-<rect x="718" y="28" width="214" height="112" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="738" y="59" font-size="13.5" fill="#8fa3c7">Busiest day</text>
-<text x="738" y="102" font-size="38" font-weight="700" fill="url(#num)">18</text>
-<text x="738" y="126" font-size="12.5" fill="#7f93bd">Aug 6</text>
-<rect x="28" y="156" width="600" height="168" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="48" y="186" font-size="13.5" fill="#8fa3c7">Weekly activity</text>
-<rect x="48" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+  <rect width="960" height="352" rx="12" fill="url(#sbg)"/>
+<rect x="28" y="28" width="214" height="112" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="48" y="58" font-size="13" fill="#8b949e">Contributions</text>
+<text x="48" y="101" font-size="36" font-weight="600" fill="url(#num)">386</text>
+<text x="48" y="124" font-size="12" fill="#8b949e">last 12 months</text>
+<rect x="258" y="28" width="214" height="112" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="278" y="58" font-size="13" fill="#8b949e">Current streak</text>
+<text x="278" y="101" font-size="36" font-weight="600" fill="url(#num)">8<tspan font-size="15" font-weight="500" fill="#8b949e"> days</tspan></text>
+<text x="278" y="124" font-size="12" fill="#8b949e">active streak</text>
+<rect x="488" y="28" width="214" height="112" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="508" y="58" font-size="13" fill="#8b949e">Longest streak</text>
+<text x="508" y="101" font-size="36" font-weight="600" fill="url(#num)">16<tspan font-size="15" font-weight="500" fill="#8b949e"> days</tspan></text>
+<text x="508" y="124" font-size="12" fill="#8b949e">Jun 16 – Jul 1</text>
+<rect x="718" y="28" width="214" height="112" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="738" y="58" font-size="13" fill="#8b949e">Peak day</text>
+<text x="738" y="101" font-size="36" font-weight="600" fill="url(#num)">18</text>
+<text x="738" y="124" font-size="12" fill="#8b949e">Aug 6</text>
+<rect x="28" y="156" width="600" height="168" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="48" y="186" font-size="13" fill="#8b949e">Weekly activity</text>
+<rect x="48" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="58.6" y="251.1" width="8" height="38.9" rx="2" fill="url(#bar)"></rect>
 <rect x="69.1" y="274.5" width="8" height="15.5" rx="2" fill="url(#bar)"></rect>
-<rect x="79.7" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="90.3" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+<rect x="79.7" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="90.3" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="100.8" y="270.1" width="8" height="19.9" rx="2" fill="url(#bar)"></rect>
-<rect x="111.4" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="122" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="132.5" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="143.1" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="153.7" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+<rect x="111.4" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="122" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="132.5" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="143.1" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="153.7" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="164.2" y="279.4" width="8" height="10.6" rx="2" fill="url(#bar)"></rect>
-<rect x="174.8" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+<rect x="174.8" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="185.4" y="272.2" width="8" height="17.8" rx="2" fill="url(#bar)"></rect>
 <rect x="195.9" y="254.7" width="8" height="35.3" rx="2" fill="url(#bar)"></rect>
 <rect x="206.5" y="270.1" width="8" height="19.9" rx="2" fill="url(#bar)"></rect>
-<rect x="217.1" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="227.6" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="238.2" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="248.8" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="259.3" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="269.9" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+<rect x="217.1" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="227.6" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="238.2" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="248.8" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="259.3" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="269.9" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="280.5" y="258.3" width="8" height="31.7" rx="2" fill="url(#bar)"></rect>
 <rect x="291" y="260.2" width="8" height="29.8" rx="2" fill="url(#bar)"></rect>
 <rect x="301.6" y="260.2" width="8" height="29.8" rx="2" fill="url(#bar)"></rect>
@@ -88,42 +79,42 @@
 <rect x="502.3" y="274.5" width="8" height="15.5" rx="2" fill="url(#bar)"></rect>
 <rect x="512.9" y="264" width="8" height="26" rx="2" fill="url(#bar)"></rect>
 <rect x="523.5" y="270.1" width="8" height="19.9" rx="2" fill="url(#bar)"></rect>
-<rect x="534" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="544.6" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="555.2" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
-<rect x="565.7" y="288" width="8" height="2" rx="2" fill="#2a3a6e"></rect>
+<rect x="534" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="544.6" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="555.2" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
+<rect x="565.7" y="288" width="8" height="2" rx="2" fill="#21262d"></rect>
 <rect x="576.3" y="279.4" width="8" height="10.6" rx="2" fill="url(#bar)"></rect>
 <rect x="586.9" y="226.8" width="8" height="63.2" rx="2" fill="url(#bar)"></rect>
-<rect x="597.4" y="244.3" width="8" height="45.7" rx="2" fill="url(#bar)"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite"/></rect>
-<text x="69.1" y="310" font-size="11.5" fill="#7f93bd">Jan</text>
-<text x="122" y="310" font-size="11.5" fill="#7f93bd">Feb</text>
-<text x="164.2" y="310" font-size="11.5" fill="#7f93bd">Mar</text>
-<text x="206.5" y="310" font-size="11.5" fill="#7f93bd">Apr</text>
-<text x="248.8" y="310" font-size="11.5" fill="#7f93bd">May</text>
-<text x="301.6" y="310" font-size="11.5" fill="#7f93bd">Jun</text>
-<text x="343.8" y="310" font-size="11.5" fill="#7f93bd">Jul</text>
-<text x="386.1" y="310" font-size="11.5" fill="#7f93bd">Aug</text>
-<text x="438.9" y="310" font-size="11.5" fill="#7f93bd">Sep</text>
-<text x="481.2" y="310" font-size="11.5" fill="#7f93bd">Oct</text>
-<text x="534" y="310" font-size="11.5" fill="#7f93bd">Nov</text>
-<text x="576.3" y="310" font-size="11.5" fill="#7f93bd">Dec</text>
-<rect x="644" y="156" width="288" height="168" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#9bb8ff" stroke-opacity=".2"/>
-<text x="664" y="191.6" font-size="13.5" fill="#8fa3c7">Active days</text>
-<text x="912" y="191.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">146</text>
-<line x1="664" x2="912" y1="199.6" y2="199.6" stroke="#9bb8ff" stroke-opacity=".12"/>
-<text x="664" y="213.6" font-size="13.5" fill="#8fa3c7">Empty days (fish menu)</text>
-<text x="912" y="213.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">221</text>
-<line x1="664" x2="912" y1="221.6" y2="221.6" stroke="#9bb8ff" stroke-opacity=".12"/>
-<text x="664" y="235.6" font-size="13.5" fill="#8fa3c7">Average on active days</text>
-<text x="912" y="235.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">2.6</text>
-<line x1="664" x2="912" y1="243.6" y2="243.6" stroke="#9bb8ff" stroke-opacity=".12"/>
-<text x="664" y="257.6" font-size="13.5" fill="#8fa3c7">Public repos</text>
-<text x="912" y="257.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">23</text>
-<line x1="664" x2="912" y1="265.6" y2="265.6" stroke="#9bb8ff" stroke-opacity=".12"/>
-<text x="664" y="279.6" font-size="13.5" fill="#8fa3c7">Followers</text>
-<text x="912" y="279.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">1</text>
-<line x1="664" x2="912" y1="287.6" y2="287.6" stroke="#9bb8ff" stroke-opacity=".12"/>
-<text x="664" y="301.6" font-size="13.5" fill="#8fa3c7">Stars earned</text>
-<text x="912" y="301.6" font-size="16" font-weight="700" fill="#e9efff" text-anchor="end">0</text>
-<rect x=".6" y=".6" width="958.8" height="350.8" rx="19.4" fill="none" stroke="url(#sln)" stroke-width="1.2"/>
+<rect x="597.4" y="233" width="8" height="57" rx="2" fill="url(#bar)"><animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite"/></rect>
+<text x="69.1" y="310" font-size="11.5" fill="#8b949e">Jan</text>
+<text x="122" y="310" font-size="11.5" fill="#8b949e">Feb</text>
+<text x="164.2" y="310" font-size="11.5" fill="#8b949e">Mar</text>
+<text x="206.5" y="310" font-size="11.5" fill="#8b949e">Apr</text>
+<text x="248.8" y="310" font-size="11.5" fill="#8b949e">May</text>
+<text x="301.6" y="310" font-size="11.5" fill="#8b949e">Jun</text>
+<text x="343.8" y="310" font-size="11.5" fill="#8b949e">Jul</text>
+<text x="386.1" y="310" font-size="11.5" fill="#8b949e">Aug</text>
+<text x="438.9" y="310" font-size="11.5" fill="#8b949e">Sep</text>
+<text x="481.2" y="310" font-size="11.5" fill="#8b949e">Oct</text>
+<text x="534" y="310" font-size="11.5" fill="#8b949e">Nov</text>
+<text x="576.3" y="310" font-size="11.5" fill="#8b949e">Dec</text>
+<rect x="644" y="156" width="288" height="168" rx="8" fill="#ffffff" fill-opacity=".025" stroke="#30363d"/>
+<text x="664" y="191.6" font-size="13" fill="#8b949e">Active days</text>
+<text x="912" y="191.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">146</text>
+<line x1="664" x2="912" y1="199.6" y2="199.6" stroke="#30363d" stroke-opacity=".7"/>
+<text x="664" y="213.6" font-size="13" fill="#8b949e">Inactive days</text>
+<text x="912" y="213.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">221</text>
+<line x1="664" x2="912" y1="221.6" y2="221.6" stroke="#30363d" stroke-opacity=".7"/>
+<text x="664" y="235.6" font-size="13" fill="#8b949e">Daily avg (active)</text>
+<text x="912" y="235.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">2.6</text>
+<line x1="664" x2="912" y1="243.6" y2="243.6" stroke="#30363d" stroke-opacity=".7"/>
+<text x="664" y="257.6" font-size="13" fill="#8b949e">Public repos</text>
+<text x="912" y="257.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">23</text>
+<line x1="664" x2="912" y1="265.6" y2="265.6" stroke="#30363d" stroke-opacity=".7"/>
+<text x="664" y="279.6" font-size="13" fill="#8b949e">Followers</text>
+<text x="912" y="279.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">1</text>
+<line x1="664" x2="912" y1="287.6" y2="287.6" stroke="#30363d" stroke-opacity=".7"/>
+<text x="664" y="301.6" font-size="13" fill="#8b949e">Stars earned</text>
+<text x="912" y="301.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">0</text>
+<rect x=".6" y=".6" width="958.8" height="350.8" rx="11.4" fill="none" stroke="url(#sln)" stroke-width="1.2"/>
 </g></svg>
