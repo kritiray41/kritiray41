@@ -2,7 +2,7 @@
 
 **Computer Science Student** · Machine Learning · Full-Stack & Flutter · C++ DSA
 
-[LinkedIn](https://www.linkedin.com/in/kriti-ray-785ba52a9/) · [LeetCode](https://leetcode.com/u/kit_zz/) · [Kaggle](https://www.kaggle.com/kritiray) · [Email](mailto:kritiray618@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/kriti-ray-785ba52a9/) · [LeetCode](https://leetcode.com/u/kit_zz/) ·  [Email](mailto:kritiray618@gmail.com)
 
 ---
  
