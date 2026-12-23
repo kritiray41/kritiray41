@@ -103,7 +103,7 @@
 <text x="912" y="191.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">153</text>
 <line x1="664" x2="912" y1="199.6" y2="199.6" stroke="#30363d" stroke-opacity=".7"/>
 <text x="664" y="213.6" font-size="13" fill="#8b949e">Inactive days</text>
-<text x="912" y="213.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">214</text>
+<text x="912" y="213.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">215</text>
 <line x1="664" x2="912" y1="221.6" y2="221.6" stroke="#30363d" stroke-opacity=".7"/>
 <text x="664" y="235.6" font-size="13" fill="#8b949e">Daily avg (active)</text>
 <text x="912" y="235.6" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="end">2.9</text>
