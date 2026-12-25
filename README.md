@@ -24,9 +24,9 @@ I'm a Computer Science student focused on building practical software across **m
 <!-- PROFILE-ALIVE:START -->
 <div align="center">
 
-<img src="assets/city.svg?v=2026-12-24" width="100%" alt="3D contribution graph for kritiray41">
+<img src="assets/city.svg?v=2026-12-25" width="100%" alt="3D contribution graph for kritiray41">
 
-<img src="assets/stats.svg?v=2026-12-24" width="100%" alt="Contribution stats for kritiray41">
+<img src="assets/stats.svg?v=2026-12-25" width="100%" alt="Contribution stats for kritiray41">
 
 <sub>Updated daily via GitHub Actions.</sub>
 
